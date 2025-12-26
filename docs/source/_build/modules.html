@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модули проекта &#8212; документация Cardio Analysis Project 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=e35015f7"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Архитектура проекта" href="architecture.html" />
+    <link rel="prev" title="Cardio_analysis_project_full documentation" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Модули проекта<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-cardio_analyzer.data_generator">
+<span id="data-generator"></span><h2>data_generator<a class="headerlink" href="#module-cardio_analyzer.data_generator" title="Ссылка на этот заголовок">¶</a></h2>
+<p>data_generator.py</p>
+<p>Модуль для генерации синтетических медицинских данных пациентов.</p>
+<p>Назначение:
+- создание демонстрационного набора данных
+- имитация реальных клинических показателей
+- сохранение данных в CSV-файл для последующей обработки</p>
+<p>Этот модуль НЕ выполняет анализ, НЕ нормализует данные
+и НЕ обучает модели.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.data_generator.DataGenerator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.data_generator.</span></span><span class="sig-name descname"><span class="pre">DataGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_patients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/data_generator.html#DataGenerator"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_generator.DataGenerator" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Генератор синтетических медицинских данных.</p>
+<dl class="simple">
+<dt>Атрибуты:</dt><dd><p>num_patients (int): количество пациентов.
+random_state (int): зерно генератора случайных чисел.
+data (pd.DataFrame | None): сгенерированные данные.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_generator.DataGenerator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_patients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/data_generator.html#DataGenerator.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_generator.DataGenerator.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инициализация генератора данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_patients</strong> (<em>int</em>) – количество пациентов.</p></li>
+<li><p><strong>random_state</strong> (<em>int</em>) – фиксированное зерно случайности.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_generator.DataGenerator.generate">
+<span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/data_generator.html#DataGenerator.generate"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_generator.DataGenerator.generate" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Генерирует таблицу медицинских данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>таблица с синтетическими данными пациентов.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_generator.DataGenerator.save_to_csv">
+<span class="sig-name descname"><span class="pre">save_to_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/data_generator.html#DataGenerator.save_to_csv"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_generator.DataGenerator.save_to_csv" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет сгенерированные данные в CSV-файл.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – путь к CSV-файлу.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-cardio_analyzer.data_processor">
+<span id="data-processor"></span><h2>data_processor<a class="headerlink" href="#module-cardio_analyzer.data_processor" title="Ссылка на этот заголовок">¶</a></h2>
+<p>data_processor.py</p>
+<p>Модуль обработки медицинских данных пациентов.</p>
+<p>Назначение:
+- очистка данных
+- подготовка признаков
+- нормализация перед машинным обучением</p>
+<p>Этот этап ОБЯЗАТЕЛЕН перед кластеризацией и классификацией.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.data_processor.DataProcessor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.data_processor.</span></span><span class="sig-name descname"><span class="pre">DataProcessor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/data_processor.html#DataProcessor"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_processor.DataProcessor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для обработки медицинских данных.</p>
+<dl class="simple">
+<dt>Атрибуты:</dt><dd><p>data (pd.DataFrame): исходные данные.
+processed_data (pd.DataFrame | None): обработанные данные.
+scaler (StandardScaler): объект стандартизации.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_processor.DataProcessor.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/data_processor.html#DataProcessor.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_processor.DataProcessor.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инициализация процессора данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>pd.DataFrame</em>) – исходная таблица пациентов.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_processor.DataProcessor.process">
+<span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/data_processor.html#DataProcessor.process"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_processor.DataProcessor.process" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет полный цикл обработки данных.</p>
+<p>Последовательность:
+1. Очистка данных
+2. Кодирование категориальных признаков
+3. Нормализация числовых признаков</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>обработанные данные.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.data_processor.DataProcessor.save_processed_data">
+<span class="sig-name descname"><span class="pre">save_processed_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/data_processor.html#DataProcessor.save_processed_data"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.data_processor.DataProcessor.save_processed_data" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет обработанные данные в CSV-файл.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) – путь к файлу.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-cardio_analyzer.clustering_engine">
+<span id="clustering-engine"></span><h2>clustering_engine<a class="headerlink" href="#module-cardio_analyzer.clustering_engine" title="Ссылка на этот заголовок">¶</a></h2>
+<p>clustering_engine.py</p>
+<p>Модуль кластеризации медицинских данных.</p>
+<p>Назначение:
+- выявление скрытых групп пациентов
+- формирование клинических гипотез</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.clustering_engine.ClusteringEngine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.clustering_engine.</span></span><span class="sig-name descname"><span class="pre">ClusteringEngine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/clustering_engine.html#ClusteringEngine"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.clustering_engine.ClusteringEngine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для кластеризации медицинских данных.</p>
+<dl class="simple">
+<dt>Атрибуты:</dt><dd><p>data (pd.DataFrame): нормализованные данные.
+model (KMeans | None): модель кластеризации.
+cluster_labels (list[int] | None): метки кластеров.
+num_clusters (int): количество кластеров.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.clustering_engine.ClusteringEngine.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/clustering_engine.html#ClusteringEngine.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.clustering_engine.ClusteringEngine.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инициализация движка кластеризации.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>pd.DataFrame</em>) – нормализованные данные.</p></li>
+<li><p><strong>num_clusters</strong> (<em>int</em>) – количество кластеров.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.clustering_engine.ClusteringEngine.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/clustering_engine.html#ClusteringEngine.fit"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.clustering_engine.ClusteringEngine.fit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает процесс кластеризации.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>данные с метками кластеров.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>pd.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.clustering_engine.ClusteringEngine.save_clusters">
+<span class="sig-name descname"><span class="pre">save_clusters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/clustering_engine.html#ClusteringEngine.save_clusters"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.clustering_engine.ClusteringEngine.save_clusters" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет данные с метками кластеров.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) – путь к CSV-файлу.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-cardio_analyzer.classification_engine">
+<span id="classification-engine"></span><h2>classification_engine<a class="headerlink" href="#module-cardio_analyzer.classification_engine" title="Ссылка на этот заголовок">¶</a></h2>
+<p>classification_engine.py</p>
+<p>Модуль классификации медицинских данных пациентов.</p>
+<p>Назначение:
+- обучение модели классификации на размеченных данных
+- автоматическое отнесение пациентов к категориям риска / классам
+- демонстрация отличий классификации от кластеризации</p>
+<p>ВАЖНО:
+Классификация — это обучение с учителем.
+Мы предполагаем, что целевая переменная (target) известна заранее.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.classification_engine.ClassificationEngine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.classification_engine.</span></span><span class="sig-name descname"><span class="pre">ClassificationEngine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/classification_engine.html#ClassificationEngine"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.classification_engine.ClassificationEngine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для классификации медицинских данных.</p>
+<dl class="simple">
+<dt>Атрибуты:</dt><dd><p>data (pd.DataFrame): признаки для обучения модели.
+target (pd.Series): целевая переменная.
+model (LogisticRegression | None): модель классификации.
+predictions (pd.Series | None): предсказанные классы.</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.classification_engine.ClassificationEngine.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/classification_engine.html#ClassificationEngine.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.classification_engine.ClassificationEngine.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инициализация классификатора.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>pd.DataFrame</em>) – таблица признаков.</p></li>
+<li><p><strong>target</strong> (<em>pd.Series</em>) – целевая переменная.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.classification_engine.ClassificationEngine.train">
+<span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/classification_engine.html#ClassificationEngine.train"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.classification_engine.ClassificationEngine.train" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обучает модель классификации.</p>
+<p>Последовательность:
+1. Проверка корректности данных
+2. Инициализация модели
+3. Обучение модели на данных</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.classification_engine.ClassificationEngine.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Series</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/classification_engine.html#ClassificationEngine.predict"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.classification_engine.ClassificationEngine.predict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет предсказание классов для новых данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>new_data</strong> (<em>pd.DataFrame</em>) – новые данные пациентов.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>предсказанные классы.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pd.Series</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.classification_engine.ClassificationEngine.save_predictions">
+<span class="sig-name descname"><span class="pre">save_predictions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/classification_engine.html#ClassificationEngine.save_predictions"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.classification_engine.ClassificationEngine.save_predictions" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет предсказания модели в CSV-файл.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<em>str</em>) – путь к CSV-файлу.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-cardio_analyzer.visualizer">
+<span id="visualizer"></span><h2>visualizer<a class="headerlink" href="#module-cardio_analyzer.visualizer" title="Ссылка на этот заголовок">¶</a></h2>
+<section id="visualizer-py">
+<h3>visualizer.py<a class="headerlink" href="#visualizer-py" title="Ссылка на этот заголовок">¶</a></h3>
+<p>Визуализация результатов кластеризации и классификации
+медицинских данных пациентов.</p>
+<p>Совместимо с seaborn &gt;= 0.13
+Без FutureWarning.</p>
+</section>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.visualizer.Visualizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.visualizer.</span></span><span class="sig-name descname"><span class="pre">Visualizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/visualizer.html#Visualizer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.visualizer.Visualizer" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Визуализатор результатов анализа медицинских данных.</p>
+<p>Возможности:
+- Boxplot клинических показателей по кластерам
+- PCA-визуализация кластеров
+- Распределение пациентов по группам риска</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.visualizer.Visualizer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/visualizer.html#Visualizer.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.visualizer.Visualizer.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.visualizer.Visualizer.plot_cluster_boxplots">
+<span class="sig-name descname"><span class="pre">plot_cluster_boxplots</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/visualizer.html#Visualizer.plot_cluster_boxplots"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.visualizer.Visualizer.plot_cluster_boxplots" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Boxplot клинических показателей по кластерам.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.visualizer.Visualizer.plot_clusters_pca">
+<span class="sig-name descname"><span class="pre">plot_clusters_pca</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/visualizer.html#Visualizer.plot_clusters_pca"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.visualizer.Visualizer.plot_clusters_pca" title="Ссылка на это определение">¶</a></dt>
+<dd><p>2D PCA-визуализация кластеров пациентов.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.visualizer.Visualizer.plot_risk_distribution">
+<span class="sig-name descname"><span class="pre">plot_risk_distribution</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/visualizer.html#Visualizer.plot_risk_distribution"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.visualizer.Visualizer.plot_risk_distribution" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Распределение пациентов по группам риска.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-cardio_analyzer.report_generator">
+<span id="report-generator"></span><h2>report_generator<a class="headerlink" href="#module-cardio_analyzer.report_generator" title="Ссылка на этот заголовок">¶</a></h2>
+<p>report_generator.py</p>
+<p>Модуль генерации отчётов по результатам анализа
+медицинских данных.</p>
+<p>Назначение:
+- формирование итогового отчёта для врача
+- интерпретация кластеризации
+- интерпретация классификации
+- подготовка данных для документации и истории болезни</p>
+<p>Методическая идея:
+Модель не имеет ценности без интерпретации.
+Отчёт — это перевод языка данных
+на язык клинических решений.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="cardio_analyzer.report_generator.ReportGenerator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">cardio_analyzer.report_generator.</span></span><span class="sig-name descname"><span class="pre">ReportGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cluster_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/cardio_analyzer/report_generator.html#ReportGenerator"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.report_generator.ReportGenerator" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для формирования текстового медицинского отчёта.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.report_generator.ReportGenerator.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clusters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Series</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cluster_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">risk_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/report_generator.html#ReportGenerator.__init__"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.report_generator.ReportGenerator.__init__" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инициализация генератора отчёта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Таблица с признаками пациентов</p></li>
+<li><p><strong>clusters</strong> – Метки кластеров</p></li>
+<li><p><strong>predictions</strong> – Предсказанные классы</p></li>
+<li><p><strong>cluster_names</strong> – Названия клинических групп</p></li>
+<li><p><strong>risk_names</strong> – Названия групп риска</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.report_generator.ReportGenerator.generate_report">
+<span class="sig-name descname"><span class="pre">generate_report</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/report_generator.html#ReportGenerator.generate_report"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.report_generator.ReportGenerator.generate_report" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Формирует полный текст медицинского отчёта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Текст отчёта</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="cardio_analyzer.report_generator.ReportGenerator.save_report">
+<span class="sig-name descname"><span class="pre">save_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/report_generator.html#ReportGenerator.save_report"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.report_generator.ReportGenerator.save_report" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет отчёт в текстовый файл.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="cardio_analyzer.report_generator.main">
+<span class="sig-prename descclassname"><span class="pre">cardio_analyzer.report_generator.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/cardio_analyzer/report_generator.html#main"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#cardio_analyzer.report_generator.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Демонстрационный запуск генератора отчёта.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Cardio Analysis Project</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Модули проекта</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.data_generator">data_generator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.data_processor">data_processor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.clustering_engine">clustering_engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.classification_engine">classification_engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.visualizer">visualizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-cardio_analyzer.report_generator">report_generator</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Архитектура проекта</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="предыдущая глава">Cardio_analysis_project_full documentation</a></li>
+      <li>Next: <a href="architecture.html" title="следующая глава">Архитектура проекта</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2024, Ваше имя.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/modules.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,112 @@
+@startuml ProjectClassDiagram
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName "Arial"
+
+' ------------------- DataGenerator -------------------
+class DataGenerator {
+  - num_patients
+  - random_state
+  - data
+
+  + DataGenerator()
+  + generate()
+  + save_processed_data(filename)
+
+  - _generate_age()
+  - _generate_blood_pressure()
+  - _generate_cholesterol()
+  - _generate_heart_rate()
+}
+
+
+' ------------------- DataProcessor -------------------
+class DataProcessor {
+  - data
+  - processed_data
+  - scaler
+
+  + DataProcessor(data)
+  + process()
+  + save_processed_data(filename)
+
+  - _clean_data()
+  - _normalize_data()
+  - _encode_categorical()
+}
+
+' ------------------- ClusteringEngine -------------------
+class ClusteringEngine {
+  - data
+  - model
+  - cluster_labels
+  - num_clusters
+
+  + ClusteringEngine(data, num_clusters)
+  + fit()
+  + save_clusters(filename)
+
+  - _initialize_model()
+  - _assign_labels()
+}
+
+' ------------------- ClassificationEngine -------------------
+class ClassificationEngine {
+  - data
+  - target
+  - model
+  - predictions
+
+  + ClassificationEngine(data, target)
+  + train()
+  + predict(new_data)
+  + save_predictions(filename)
+
+  - _initialize_model()
+  - _validate_data()
+}
+
+' ------------------- Visualizer -------------------
+class Visualizer {
+  - data
+  - clusters
+  - predictions
+  - plots
+
+  + Visualizer(data, clusters=None, predictions=None)
+  + plot_data()
+  + plot_clusters()
+  + plot_predictions()
+  + save_plot(filename)
+
+  - _prepare_data_for_plot()
+}
+
+' ------------------- ReportGenerator -------------------
+class ReportGenerator {
+  - data
+  - clusters
+  - predictions
+  - report
+
+  + ReportGenerator(data, clusters=None, predictions=None)
+  + generate_report()
+  + save_report(filename)
+
+  - _format_table()
+  - _summarize_clusters()
+  - _summarize_predictions()
+}
+
+' ------------------- Связи между классами -------------------
+DataGenerator --> DataProcessor : generates data
+DataProcessor --> ClusteringEngine : provides processed_data
+DataProcessor --> ClassificationEngine : provides processed_data
+ClusteringEngine --> Visualizer : provides cluster_labels
+ClassificationEngine --> Visualizer : provides predictions
+ClusteringEngine --> ReportGenerator : provides cluster_labels
+ClassificationEngine --> ReportGenerator : provides predictions
+DataProcessor --> Visualizer : provides processed_data
+DataProcessor --> ReportGenerator : provides processed_data
+
+@enduml

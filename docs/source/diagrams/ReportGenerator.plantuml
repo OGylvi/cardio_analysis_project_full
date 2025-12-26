@@ -1,0 +1,17 @@
+@startuml ReportGenerator
+class ReportGenerator {
+  - data
+  - clusters
+  - predictions
+  - report
+
+  + ReportGenerator(data, clusters=None, predictions=None)
+  + generate_report()
+  + save_report(filename)
+
+  - _format_table()
+  - _summarize_clusters()
+  - _summarize_predictions()
+}
+
+@enduml

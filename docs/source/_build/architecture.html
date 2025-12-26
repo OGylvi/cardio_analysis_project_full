@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Архитектура проекта &#8212; документация Cardio Analysis Project 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=e35015f7"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Модули проекта" href="modules.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Архитектура проекта<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="id2">
+<h2>Диаграммы проекта<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>В данном разделе представлены UML-диаграммы, описывающие архитектуру
+и логику работы приложения анализа кардиологических данных.</p>
+<p>—</p>
+<section id="id3">
+<h3>Диаграмма вариантов использования<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h3>
+<p>Диаграмма вариантов использования отражает основные сценарии
+взаимодействия пользователя с системой.</p>
+<figure class="align-center" id="id6">
+<p class="plantuml">
+<img src="_images/plantuml-bacadcbc49024b98f4e0edcbf3e29f0bb03de465.png" alt="&#64;startuml UseCase_Diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor &quot;Врач&quot; as Doctor
+actor &quot;Исследователь\n(аналитик)&quot; as Analyst
+
+rectangle &quot;Cardio Analysis System&quot; {
+
+  usecase &quot;Сгенерировать\nмедицинские данные&quot; as UC1
+  usecase &quot;Предобработать\nданные пациентов&quot; as UC2
+
+  usecase &quot;Кластеризация\nпациентов&quot; as UC3
+  usecase &quot;Классификация\nпациентов&quot; as UC4
+
+  usecase &quot;Визуализация\nрезультатов&quot; as UC5
+  usecase &quot;Формирование\nмедицинского отчёта&quot; as UC6
+}
+
+Analyst --&gt; UC1
+Analyst --&gt; UC2
+Analyst --&gt; UC3
+Analyst --&gt; UC4
+Analyst --&gt; UC5
+
+Doctor --&gt; UC5
+Doctor --&gt; UC6
+
+UC3 --&gt; UC5 : &lt;&lt;include&gt;&gt;
+UC4 --&gt; UC5 : &lt;&lt;include&gt;&gt;
+UC5 --&gt; UC6 : &lt;&lt;include&gt;&gt;
+
+&#64;enduml"/>
+</p>
+<figcaption>
+<p><span class="caption-text">Диаграмма вариантов использования</span><a class="headerlink" href="#id6" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<p>—</p>
+</section>
+<section id="id4">
+<h3>Диаграмма классов<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h3>
+<p>Диаграмма классов описывает статическую структуру приложения
+и связи между его основными компонентами.</p>
+<figure class="align-center" id="id7">
+<p class="plantuml">
+<img src="_images/plantuml-524770a64d72735c9aebb3081e90a15d66035174.png" alt="&#64;startuml ProjectClassDiagram
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName &quot;Arial&quot;
+
+' ------------------- DataGenerator -------------------
+class DataGenerator {
+  - num_patients
+  - random_state
+  - data
+
+  + DataGenerator()
+  + generate()
+  + save_processed_data(filename)
+
+  - _generate_age()
+  - _generate_blood_pressure()
+  - _generate_cholesterol()
+  - _generate_heart_rate()
+}
+
+
+' ------------------- DataProcessor -------------------
+class DataProcessor {
+  - data
+  - processed_data
+  - scaler
+
+  + DataProcessor(data)
+  + process()
+  + save_processed_data(filename)
+
+  - _clean_data()
+  - _normalize_data()
+  - _encode_categorical()
+}
+
+' ------------------- ClusteringEngine -------------------
+class ClusteringEngine {
+  - data
+  - model
+  - cluster_labels
+  - num_clusters
+
+  + ClusteringEngine(data, num_clusters)
+  + fit()
+  + save_clusters(filename)
+
+  - _initialize_model()
+  - _assign_labels()
+}
+
+' ------------------- ClassificationEngine -------------------
+class ClassificationEngine {
+  - data
+  - target
+  - model
+  - predictions
+
+  + ClassificationEngine(data, target)
+  + train()
+  + predict(new_data)
+  + save_predictions(filename)
+
+  - _initialize_model()
+  - _validate_data()
+}
+
+' ------------------- Visualizer -------------------
+class Visualizer {
+  - data
+  - clusters
+  - predictions
+  - plots
+
+  + Visualizer(data, clusters=None, predictions=None)
+  + plot_data()
+  + plot_clusters()
+  + plot_predictions()
+  + save_plot(filename)
+
+  - _prepare_data_for_plot()
+}
+
+' ------------------- ReportGenerator -------------------
+class ReportGenerator {
+  - data
+  - clusters
+  - predictions
+  - report
+
+  + ReportGenerator(data, clusters=None, predictions=None)
+  + generate_report()
+  + save_report(filename)
+
+  - _format_table()
+  - _summarize_clusters()
+  - _summarize_predictions()
+}
+
+' ------------------- Связи между классами -------------------
+DataGenerator --&gt; DataProcessor : generates data
+DataProcessor --&gt; ClusteringEngine : provides processed_data
+DataProcessor --&gt; ClassificationEngine : provides processed_data
+ClusteringEngine --&gt; Visualizer : provides cluster_labels
+ClassificationEngine --&gt; Visualizer : provides predictions
+ClusteringEngine --&gt; ReportGenerator : provides cluster_labels
+ClassificationEngine --&gt; ReportGenerator : provides predictions
+DataProcessor --&gt; Visualizer : provides processed_data
+DataProcessor --&gt; ReportGenerator : provides processed_data
+
+&#64;enduml
+"/>
+</p>
+<figcaption>
+<p><span class="caption-text">Диаграмма классов проекта</span><a class="headerlink" href="#id7" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<p>—</p>
+</section>
+<section id="id5">
+<h3>Диаграмма последовательности<a class="headerlink" href="#id5" title="Ссылка на этот заголовок">¶</a></h3>
+<p>Диаграмма последовательности демонстрирует порядок взаимодействия
+между компонентами системы в рамках одного полного анализа данных.</p>
+<figure class="align-center" id="id8">
+<p class="plantuml">
+<img src="_images/plantuml-6e65b1cd5d1606ad2da95195d157a8712922a0bd.png" alt="&#64;startuml
+title Pipeline анализа медицинских данных (main.py)
+
+actor User
+
+participant &quot;main.py&quot; as Main
+participant &quot;DataProcessor&quot; as Processor
+participant &quot;ClusteringEngine&quot; as Clustering
+participant &quot;ClassificationEngine&quot; as Classifier
+participant &quot;Visualizer&quot; as Visualizer
+participant &quot;ReportGenerator&quot; as Report
+
+== Запуск программы ==
+User -&gt; Main : запуск main()
+
+== Предобработка данных ==
+Main -&gt; Processor : DataProcessor(data)
+Main -&gt; Processor : process()
+Processor --&gt; Main : processed_data
+Main -&gt; Processor : save_processed_data()
+
+== Кластеризация ==
+Main -&gt; Clustering : ClusteringEngine(data, num_clusters)
+Main -&gt; Clustering : fit()
+Clustering --&gt; Main : cluster_labels
+Main -&gt; Clustering : save_clusters()
+
+== Классификация ==
+Main -&gt; Classifier : ClassificationEngine(data, target)
+Main -&gt; Classifier : train()
+Main -&gt; Classifier : predict(data)
+Classifier --&gt; Main : predictions
+Main -&gt; Classifier : save_predictions()
+
+== Визуализация ==
+Main -&gt; Visualizer : Visualizer(data, clusters, predictions)
+Main -&gt; Visualizer : plot_clusters()
+Main -&gt; Visualizer : save_plot()
+Main -&gt; Visualizer : plot_predictions()
+Main -&gt; Visualizer : save_plot()
+
+== Формирование отчёта ==
+Main -&gt; Report : ReportGenerator(data, clusters, predictions)
+Main -&gt; Report : generate_report()
+Main -&gt; Report : save_report()
+
+== Завершение ==
+Main --&gt; User : Анализ завершён
+
+&#64;enduml
+"/>
+</p>
+<figcaption>
+<p><span class="caption-text">Диаграмма последовательности</span><a class="headerlink" href="#id8" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Cardio Analysis Project</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="modules.html">Модули проекта</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Архитектура проекта</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">Диаграммы проекта</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="modules.html" title="предыдущая глава">Модули проекта</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2024, Ваше имя.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/architecture.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

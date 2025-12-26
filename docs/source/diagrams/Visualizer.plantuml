@@ -1,0 +1,17 @@
+@startuml Visualizer
+class Visualizer {
+  - data
+  - clusters
+  - predictions
+  - plots
+
+  + Visualizer(data, clusters=None, predictions=None)
+  + plot_data()
+  + plot_clusters()
+  + plot_predictions()
+  + save_plot(filename)
+
+  - _prepare_data_for_plot()
+}
+
+@enduml

@@ -1,0 +1,20 @@
+@startuml DataProcessor
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName "Arial"
+
+class DataProcessor {
+  - data
+  - processed_data
+  - scaler
+
+  + DataProcessor(data)
+  + process()              ' Очистка и нормализация данных
+  + save_processed_data(filename)   ' Сохраняет нормализованную таблицу
+
+  - _clean_data()
+  - _normalize_data()
+  - _encode_categorical()
+}
+
+@enduml

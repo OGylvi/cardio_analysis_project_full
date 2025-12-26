@@ -1,0 +1,20 @@
+@startuml ClusteringEngine
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName "Arial"
+
+class ClusteringEngine {
+  - data
+  - model
+  - cluster_labels
+  - num_clusters
+
+  + ClusteringEngine(data, num_clusters)
+  + fit()                 ' Запуск кластеризации
+  + save_clusters(filename)  ' Сохраняет таблицу с метками кластеров
+
+  - _initialize_model()
+  - _assign_labels()
+}
+
+@enduml

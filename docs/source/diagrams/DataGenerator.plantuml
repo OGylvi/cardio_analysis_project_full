@@ -1,0 +1,21 @@
+@startuml DataGenerator
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName "Arial"
+
+' Класс соответствует файлу data_generator.py
+class DataGenerator {
+  - num_patients
+  - random_state
+  - data
+
+  + DataGenerator()
+  + generate()
+  + save()
+
+  - _generate_age()
+  - _generate_blood_pressure()
+  - _generate_cholesterol()
+  - _generate_heart_rate()
+}
+@enduml

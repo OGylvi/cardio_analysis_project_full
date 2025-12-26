@@ -1,0 +1,50 @@
+@startuml
+title Pipeline анализа медицинских данных (main.py)
+
+actor User
+
+participant "main.py" as Main
+participant "DataProcessor" as Processor
+participant "ClusteringEngine" as Clustering
+participant "ClassificationEngine" as Classifier
+participant "Visualizer" as Visualizer
+participant "ReportGenerator" as Report
+
+== Запуск программы ==
+User -> Main : запуск main()
+
+== Предобработка данных ==
+Main -> Processor : DataProcessor(data)
+Main -> Processor : process()
+Processor --> Main : processed_data
+Main -> Processor : save_processed_data()
+
+== Кластеризация ==
+Main -> Clustering : ClusteringEngine(data, num_clusters)
+Main -> Clustering : fit()
+Clustering --> Main : cluster_labels
+Main -> Clustering : save_clusters()
+
+== Классификация ==
+Main -> Classifier : ClassificationEngine(data, target)
+Main -> Classifier : train()
+Main -> Classifier : predict(data)
+Classifier --> Main : predictions
+Main -> Classifier : save_predictions()
+
+== Визуализация ==
+Main -> Visualizer : Visualizer(data, clusters, predictions)
+Main -> Visualizer : plot_clusters()
+Main -> Visualizer : save_plot()
+Main -> Visualizer : plot_predictions()
+Main -> Visualizer : save_plot()
+
+== Формирование отчёта ==
+Main -> Report : ReportGenerator(data, clusters, predictions)
+Main -> Report : generate_report()
+Main -> Report : save_report()
+
+== Завершение ==
+Main --> User : Анализ завершён
+
+@enduml

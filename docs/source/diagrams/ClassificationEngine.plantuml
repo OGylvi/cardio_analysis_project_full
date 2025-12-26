@@ -1,0 +1,21 @@
+@startuml ClassificationEngine
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName "Arial"
+
+class ClassificationEngine {
+  - data
+  - target
+  - model
+  - predictions
+
+  + ClassificationEngine(data, target)
+  + train()                 ' Обучение модели
+  + predict(new_data)       ' Предсказание категорий
+  + save_predictions(filename) ' Сохраняет таблицу с предсказаниями
+
+  - _initialize_model()
+  - _validate_data()
+}
+
+@enduml
